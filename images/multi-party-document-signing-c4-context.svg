@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 690" width="1100" height="690" role="img" aria-labelledby="title desc">
+  <title id="title">System context (C4 level 1)</title>
+  <desc id="desc">The Multi-Party Document Signing Service and everything around it. Consuming services create, follow and collect signing processes over HTTPS/JSON with OAuth; the service asks them to confirm identities, requests documents and reports status by callback. The service drives sessions on the external signing platform over HTTPS/REST, and the platform reports progress by webhook. Signatories verify their identity and sign on the platform in a web browser. The service validates tokens with the identity provider, sends invitation e-mails through the notification service and exports telemetry to Honeycomb over OTLP.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f4f8"/>
+      <stop offset="1" stop-color="#e6eaf1"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4f6bff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#4f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ours" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f7ff"/>
+      <stop offset="1" stop-color="#eaefff"/>
+    </linearGradient>
+    <linearGradient id="oursStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f6bff"/>
+      <stop offset="1" stop-color="#9b5cff"/>
+    </linearGradient>
+    <linearGradient id="ext" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fbfcfe"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0f172a" fill-opacity="0.08"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="shadow" x="-10%" y="-25%" width="120%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#1e293b" flood-opacity="0.08"/>
+    </filter>
+    <marker id="aAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6d84ff"/>
+    </marker>
+    <marker id="aMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a7b2c6"/>
+    </marker>
+    <style>
+      text { font-family: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2.2px; fill: #4f6bff; }
+      .h1      { font-size: 21px; font-weight: 600; fill: #0f172a; }
+      .ttl     { font-size: 14px; font-weight: 600; fill: #111827; }
+      .ttlL    { font-size: 16px; font-weight: 600; fill: #0b1020; }
+      .typO    { font-size: 11px; fill: #6d7fe0; }
+      .typE    { font-size: 11px; fill: #94a3b8; }
+      .sub     { font-size: 11.5px; fill: #64748b; }
+      .subO    { font-size: 11.5px; fill: #4a58b8; }
+      .pill    { font-size: 11px; fill: #475569; }
+      .tech    { font-size: 10.5px; fill: #8a97ad; }
+      .legend  { font-size: 11.5px; fill: #64748b; }
+      .tag     { font-size: 12px; font-weight: 600; fill: #3546b3; }
+      .tagT    { font-size: 11px; fill: #6d7fe0; }
+      .nName   { font-size: 13px; font-weight: 600; fill: #334155; }
+      .nType   { font-size: 11px; fill: #8a97ad; }
+      .cardO   { fill: url(#ours); stroke: url(#oursStroke); stroke-width: 1.5; filter: url(#shadow); }
+      .cardE   { fill: url(#ext); stroke: #dde3ee; stroke-width: 1.2; filter: url(#shadow); }
+      .glowO   { fill: none; stroke: #6d8dff; stroke-width: 6; stroke-opacity: 0.22; }
+      .tileO   { fill: #4f6bff; fill-opacity: 0.12; }
+      .tileE   { fill: #0f172a; fill-opacity: 0.05; }
+      .icO     { fill: none; stroke: #4f6bff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .icE     { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .lnO     { fill: none; stroke: #6d84ff; stroke-width: 1.8; }
+      .lnE     { fill: none; stroke: #a7b2c6; stroke-width: 1.5; }
+      .pillBg  { fill: #ffffff; stroke: #d6dce8; stroke-width: 1; }
+      .tagBg   { fill: #ffffff; stroke: url(#oursStroke); stroke-width: 1.4; filter: url(#shadow); }
+      .frame   { fill: #ffffff; fill-opacity: 0.45; stroke: url(#oursStroke); stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .node    { fill: #ffffff; fill-opacity: 0.4; stroke: #a7b2c6; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="690" rx="22" fill="url(#bg)"/>
+  <rect width="1100" height="690" rx="22" fill="url(#dots)"/>
+  <ellipse cx="500" cy="360" rx="420" ry="260" fill="url(#halo)"/>
+  <text class="eyebrow" x="44" y="48">SYSTEM CONTEXT · C4 LEVEL 1</text>
+  <text class="h1" x="44" y="76">Multi-party signing between consumers and the signing platform</text>
+  <circle cx="792.91" cy="56" r="5" fill="url(#oursStroke)"/>
+  <text class="legend" x="804.91" y="60">built in this project</text>
+  <circle cx="969.3199999999999" cy="56" r="5" fill="#c3ccdb"/>
+  <text class="legend" x="981.3199999999999" y="60">external</text>
+  <text class="legend" x="1060" y="80" text-anchor="end">arrows: purpose  [technology]</text>
+
+  <!-- relationships -->
+  <path class="lnO" d="M440 204 V318" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M560 320 V206" marker-end="url(#aAccent)"/>
+  <path class="lnO" d="M640 350 H818" marker-end="url(#aAccent)"/>
+  <path class="lnE" d="M820 398 H642" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M940 190 V318" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M340 370 H222" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M400 428 V600 H362" marker-end="url(#aMuted)"/>
+  <path class="lnE" d="M580 428 V558" marker-end="url(#aMuted)"/>
+
+  <!-- elements -->
+  <rect class="cardE" x="340" y="110" width="300" height="94" rx="12"/>
+  <rect class="tileE" x="354" y="126" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(362 134)"><rect x="1" y="5" width="10" height="10" rx="1.5"/><path d="M5 5 V1 H15 V11 H11"/></g>
+  <text class="ttl" x="398" y="140">Consuming services</text>
+  <text class="typE" x="398" y="157">[Software System]</text>
+  <text class="sub" x="398" y="175">Business flows that need documents</text>
+  <text class="sub" x="398" y="190">signed by several parties</text>
+  <rect class="cardE" x="820" y="110" width="240" height="80" rx="12"/>
+  <rect class="tileE" x="834" y="126" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(842 134)"><circle cx="8" cy="5" r="3"/><path d="M2 15 C2 11 4.7 9.5 8 9.5 C11.3 9.5 14 11 14 15"/></g>
+  <text class="ttl" x="878" y="140">Signatories</text>
+  <text class="typE" x="878" y="157">[Person]</text>
+  <text class="sub" x="878" y="175">Customers signing documents</text>
+  <rect class="glowO" x="340" y="320" width="300" height="108" rx="14" filter="url(#glow)"/>
+  <rect class="cardO" x="340" y="320" width="300" height="108" rx="14"/>
+  <rect class="tileO" x="354" y="336" width="32" height="32" rx="8"/>
+  <g class="icO" transform="translate(362 344)"><path d="M2 14 L3 10.5 L11 2.5 L13.5 5 L5.5 13 Z"/><path d="M9.5 4 L12 6.5"/></g>
+  <text class="ttlL" x="398" y="350">Multi-party signing service</text>
+  <text class="typO" x="398" y="367">[Software System]</text>
+  <text class="subO" x="398" y="385">One process, many signatories,</text>
+  <text class="subO" x="398" y="400">all or nothing</text>
+  <rect class="cardE" x="820" y="320" width="240" height="108" rx="12"/>
+  <rect class="tileE" x="834" y="336" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(842 344)"><path d="M3 1 H10 L13 4 V15 H3 Z"/><path d="M5.5 11 C7 9 8 12.5 10.5 10"/></g>
+  <text class="ttl" x="878" y="350">External signing platform</text>
+  <text class="typE" x="878" y="367">[Software System]</text>
+  <text class="sub" x="878" y="385">Single-signatory sessions:</text>
+  <text class="sub" x="878" y="400">ID check, signing UI, signatures</text>
+  <rect class="cardE" x="30" y="330" width="190" height="80" rx="12"/>
+  <rect class="tileE" x="44" y="346" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(52 354)"><path d="M8 1 L14 3.5 V8 C14 11.5 11 14 8 15 C5 14 2 11.5 2 8 V3.5 Z"/><path d="M5.5 8 L7.3 9.8 L10.8 6.3"/></g>
+  <text class="ttl" x="88" y="360">Identity provider</text>
+  <text class="typE" x="88" y="377">[Software System]</text>
+  <text class="sub" x="88" y="395">Tokens and roles</text>
+  <rect class="cardE" x="120" y="560" width="240" height="80" rx="12"/>
+  <rect class="tileE" x="134" y="576" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(142 584)"><path d="M1 8 H4 L6 3 L9 13 L11 8 H15"/></g>
+  <text class="ttl" x="178" y="590">Honeycomb</text>
+  <text class="typE" x="178" y="607">[Software System]</text>
+  <text class="sub" x="178" y="625">Traces, dashboards, SLOs</text>
+  <rect class="cardE" x="500" y="560" width="260" height="80" rx="12"/>
+  <rect class="tileE" x="514" y="576" width="32" height="32" rx="8"/>
+  <g class="icE" transform="translate(522 584)"><rect x="1" y="3" width="14" height="10" rx="1.5"/><path d="M1.5 4 L8 9 L14.5 4"/></g>
+  <text class="ttl" x="558" y="590">Notification service</text>
+  <text class="typE" x="558" y="607">[Software System]</text>
+  <text class="sub" x="558" y="625">E-mails to signatories</text>
+
+  <!-- relationship labels -->
+  <rect class="pillBg" x="242" y="243" width="236" height="38" rx="9"/>
+  <text class="pill" x="360" y="260" text-anchor="middle">Creates, follows, collects processes</text>
+  <text class="tech" x="360" y="274" text-anchor="middle">[HTTPS/JSON · OAuth]</text>
+  <rect class="pillBg" x="516" y="236" width="224" height="52" rx="9"/>
+  <text class="pill" x="628" y="253" text-anchor="middle">Asks to confirm identity,</text>
+  <text class="pill" x="628" y="267" text-anchor="middle">requests documents, reports status</text>
+  <text class="tech" x="628" y="281" text-anchor="middle">[HTTPS/JSON callbacks]</text>
+  <rect class="pillBg" x="651" y="331" width="159" height="38" rx="9"/>
+  <text class="pill" x="730" y="348" text-anchor="middle">Drives signing sessions</text>
+  <text class="tech" x="730" y="362" text-anchor="middle">[HTTPS/REST]</text>
+  <rect class="pillBg" x="648" y="379" width="165" height="38" rx="9"/>
+  <text class="pill" x="730" y="396" text-anchor="middle">Reports session progress</text>
+  <text class="tech" x="730" y="410" text-anchor="middle">[HTTPS webhooks]</text>
+  <rect class="pillBg" x="849" y="236" width="182" height="38" rx="9"/>
+  <text class="pill" x="940" y="253" text-anchor="middle">Verifies identity and signs</text>
+  <text class="tech" x="940" y="267" text-anchor="middle">[web browser]</text>
+  <rect class="pillBg" x="222" y="351" width="117" height="38" rx="9"/>
+  <text class="pill" x="281" y="368" text-anchor="middle">Validates tokens</text>
+  <text class="tech" x="281" y="382" text-anchor="middle">[OAuth 2 / OIDC]</text>
+  <rect class="pillBg" x="339" y="489" width="123" height="38" rx="9"/>
+  <text class="pill" x="400" y="506" text-anchor="middle">Exports telemetry</text>
+  <text class="tech" x="400" y="520" text-anchor="middle">[OTLP]</text>
+  <rect class="pillBg" x="498" y="489" width="165" height="38" rx="9"/>
+  <text class="pill" x="580" y="506" text-anchor="middle">Sends invitation e-mails</text>
+  <text class="tech" x="580" y="520" text-anchor="middle">[HTTPS]</text>
+</svg>

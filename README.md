@@ -58,9 +58,28 @@ personal data must not outlive its purpose.
 The service sits between the consuming services and the signing platform: the
 consumers create and follow signing processes through its API and answer its
 callbacks; the platform runs each signatory's session and reports progress by
-webhook; invitations go out by e-mail through a notification service.
+webhook; invitations go out by e-mail through a notification service. Tokens
+come from the identity provider, and telemetry goes to Honeycomb.
 
-![System context: consuming services call the signing service and answer its callbacks; the service drives the external signing platform, which the signatories use and which reports back by webhook; around them sit the identity provider, the notification service and the observability backend](images/multi-party-document-signing-system-context.svg)
+![System context (C4 level 1): consuming services create, follow and collect signing processes and answer the service's callbacks; the service drives the external signing platform, where signatories verify their identity and sign, and which reports progress by webhook; the service validates tokens with the identity provider, sends invitations through the notification service and exports telemetry to Honeycomb](images/multi-party-document-signing-c4-context.svg)
+
+---
+
+## Containers
+
+![Containers (C4 level 2): the signing platform sends webhooks to the webhook receiver, which forwards them to the WebApi host; consuming services call the WebApi host; the WebApi host reads and writes the database, publishes commands to the command queue and reads signed documents from the document store; the command processor consumes the queue, reads and writes the database, stores signed documents, drives the signing platform, calls the consumers back and sends invitations](images/multi-party-document-signing-c4-container.svg)
+
+**Three deployables.** The **WebApi host** serves the consumer API — published
+through an internal API gateway that enforces OAuth and roles — the internal
+webhook endpoint and read-only support endpoints. The **command processor** runs
+every command and owns the timers. The **webhook receiver** is deliberately
+thin: it depends only on the service's API client, never on its core.
+
+**Three stores.** The **database** (PostgreSQL) holds process state, the outbox
+and the command history; the **command queue** (Azure Storage Queue) carries
+commands from the outbox to the command processor; the **document store**
+(Azure Blob Storage) keeps signed documents until the consumer collects them.
+Telemetry to Honeycomb leaves every container and is not drawn.
 
 ---
 
@@ -72,7 +91,7 @@ webhook; invitations go out by e-mail through a notification service.
 | Style | Clean Architecture + DDD; asynchronous, command-driven processing |
 | Persistence | PostgreSQL via EF Core; Azure Blob Storage for signed documents |
 | Hosting / runtime | Azure; Kubernetes (all workloads containerised via one Helm chart) |
-| Async & messaging | Azure Functions worker (queue- & timer-triggered) on Azure Storage Queues; transactional outbox |
+| Async & messaging | Azure Functions command processor (queue- & timer-triggered) on Azure Storage Queues; transactional outbox |
 | Integration | REST adapters with centralised resiliency (timeouts, retries, circuit breakers); webhooks in, callbacks out |
 | Security | OAuth / OpenID Connect with role-based access, enforced at the API gateway; workload identity to Azure resources; webhooks protected by IP allow-listing at the external gateway, HMAC signatures and Basic auth |
 | Observability | OpenTelemetry (traces, metrics, logs) exported to Honeycomb; dashboards & SLOs as code |
@@ -111,7 +130,7 @@ throughput. Parallelism follows the domain: a signing
 session is sequential by nature — each step follows the signatory's own action —
 so commands for one process run one at a time, while different processes run in
 parallel. That makes the process the natural partition key: the API hosts scale
-out today, and the worker can scale out by partitioning the queue per process.
+out today, and the command processor can scale out by partitioning the queue per process.
 Scale was never the driver, so that partitioning is designed in but not built —
 it costs nothing until the numbers ask for it.
 
@@ -195,7 +214,7 @@ deployable and one more hop.
 **Transactional outbox, replay and idempotency.** Every command is written to an
 outbox table in the same transaction as the state change it follows from,
 published to the queue right after commit, and recovered by a timer-driven
-publisher if that publish failed. On the worker, commands for one signing
+publisher if that publish failed. In the command processor, commands for one signing
 process run one at a time, any write that still races another is caught by an
 optimistic concurrency check, and duplicates are filtered by command id. A
 command that fails — a transient error, a write conflict, or a step that
@@ -206,7 +225,7 @@ follow-up runs without its state change.
 ![Life of one command: commit the state change and its commands in one transaction, publish to the queue after commit, execute serialised per process on the worker, call the signing platform or a consumer, and turn the platform's webhook into the next command; safety nets are the outbox publisher, replay with backoff, the recovery check and the lifecycle timer, with dead-lettering for expired messages](images/multi-party-document-signing-async-command.svg)
 
 **Storage Queues rather than a message broker.** The transport needs no
-ordering — the worker serialises per process and an early step is detected and
+ordering — the command processor serialises per process and an early step is detected and
 replayed — and no scheduling, which the outbox provides. A plain queue is
 sufficient; a broker would add cost without a capability the service uses.
 
@@ -217,21 +236,14 @@ a Redis-backed filter exists for the day it is worth it.
 
 ---
 
-## Component view
-
-![Component view: the external signing platform calls the webhook receiver, consuming services call the WebApi host; the receiver forwards to the WebApi host, and the WebApi and command-processor hosts share one Clean Architecture core of Infrastructure, Application and Domain, depending on PostgreSQL, Blob Storage, Storage Queues and the external systems](images/multi-party-document-signing-component-view.svg)
+## Inside the hosts
 
 **One core under the hosts.** **Domain** (the signing process aggregate, its
 sessions and rules, free of infrastructure) at the centre, wrapped by
 **Application** (use cases and command handlers), then **Infrastructure**
 (persistence, queues, storage, external adapters); dependencies point inward.
-
-**Hosts.** The **WebApi host** serves the consumer API — published through an
-internal API gateway that enforces OAuth and roles — the internal webhook
-endpoint and read-only support endpoints. The **command-processor host** runs
-every command through the same Domain → Application → Infrastructure stack and
-owns the timers. The **webhook receiver** is deliberately thin: it depends only
-on the service's API client, never on its core.
+The WebApi host and the command processor both run on this core; the webhook
+receiver does not.
 
 **Adapters and the consumer contract.** Each external system sits behind a port,
 and each adapter is wrapped in the same layers — tracing, error mapping — over
@@ -286,6 +298,8 @@ service calls all consumers the same way.
 Deployed on **Azure**, running on **Kubernetes** — all workloads are
 containerised and rolled out together via one Helm chart.
 
+![Deployment (C4): on Azure, the signing platform reaches the receiver pods through an external gateway that admits only its IP addresses; consuming services and the receiver reach the WebApi pods through an internal API gateway that checks OAuth and roles; a Kubernetes cluster runs receiver, WebApi and command-processor pods; the pods use Azure Key Vault, managed PostgreSQL and an Azure Storage Account with the command queue and document store, all with workload identity](images/multi-party-document-signing-c4-deployment.svg)
+
 - **Three workloads, one database.** The WebApi host and the webhook receiver
   run as plain containers with autoscaling; the command processor is an Azure
   Functions container with the queue-triggered command handler and timers for
@@ -306,7 +320,7 @@ containerised and rolled out together via one Helm chart.
 - **OpenTelemetry end to end** — traces, metrics and logs with a consistent
   span-and-baggage convention and propagated context, so one signing process
   reads as a single connected story across the webhook receiver, the API, the
-  worker and the calls to the platform and the consumers.
+  command processor and the calls to the platform and the consumers.
 - **Business and technical metrics** — process and session lifecycle, command
   outcomes, outbox backlog and age — with dashboards, **SLOs** on the platform
   integration (reliability and webhook liveness) and alerts, all kept as code.
