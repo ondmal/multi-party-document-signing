@@ -58,14 +58,17 @@ personal data must not outlive its purpose.
 The service sits between the consuming services and the signing platform: the
 consumers create and follow signing processes through its API and answer its
 callbacks; the platform runs each signatory's session and reports progress by
-webhook; invitations go out by e-mail through a notification service. Tokens
-come from the identity provider, and telemetry goes to Honeycomb.
+webhook; invitations go out by e-mail through a notification service. The
+service gets its tokens from the identity provider and sends telemetry to
+Honeycomb.
 
 ![System context (C4 level 1): consuming services create, follow and collect signing processes and answer the service's callbacks; the service drives the external signing platform, where signatories verify their identity and sign, and which reports progress by webhook; the service validates tokens with the identity provider, sends invitations through the notification service and exports telemetry to Honeycomb](images/multi-party-document-signing-c4-context.svg)
 
 ---
 
 ## Containers
+
+One level down: what runs and what stores data inside the service.
 
 ![Containers (C4 level 2): the signing platform sends webhooks to the webhook receiver, which forwards them to the WebApi host; consuming services call the WebApi host; the WebApi host reads and writes the database, publishes commands to the command queue and reads signed documents from the document store; the command processor consumes the queue, reads and writes the database, stores signed documents, drives the signing platform, calls the consumers back and sends invitations](images/multi-party-document-signing-c4-container.svg)
 
@@ -79,7 +82,8 @@ thin: it depends only on the service's API client, never on its core.
 and the command history; the **command queue** (Azure Storage Queue) carries
 commands from the outbox to the command processor; the **document store**
 (Azure Blob Storage) keeps signed documents until the consumer collects them.
-Telemetry to Honeycomb leaves every container and is not drawn.
+Not drawn: every deployable also exports telemetry to Honeycomb, and the
+internal API gateway checks callers' tokens in front of the WebApi host.
 
 ---
 
@@ -114,7 +118,7 @@ Telemetry to Honeycomb leaves every container and is not drawn.
   year. → *Design decisions*
 - **Observable, tested, documented.** OpenTelemetry end to end, SLOs on the
   platform integration, unit and integration tests, and a full documentation
-  set. → *Observability*, *Quality & delivery*
+  set. → *Observability & operability*, *Quality & delivery*
 
 ---
 
@@ -129,8 +133,8 @@ stuck, or completed twice — and every choice below favours it over raw
 throughput. Parallelism follows the domain: a signing
 session is sequential by nature — each step follows the signatory's own action —
 so commands for one process run one at a time, while different processes run in
-parallel. That makes the process the natural partition key: the API hosts scale
-out today, and the command processor can scale out by partitioning the queue per process.
+parallel. That makes the process the natural partition key: the WebApi host and the
+webhook receiver scale out today, and the command processor can scale out by partitioning the queue per process.
 Scale was never the driver, so that partitioning is designed in but not built —
 it costs nothing until the numbers ask for it.
 
@@ -222,7 +226,7 @@ arrived before its prerequisite — is replayed through the outbox with
 exponential backoff. No state change commits without its follow-up work, and no
 follow-up runs without its state change.
 
-![Life of one command: commit the state change and its commands in one transaction, publish to the queue after commit, execute serialised per process on the worker, call the signing platform or a consumer, and turn the platform's webhook into the next command; safety nets are the outbox publisher, replay with backoff, the recovery check and the lifecycle timer, with dead-lettering for expired messages](images/multi-party-document-signing-async-command.svg)
+![Life of one command: commit the state change and its commands in one transaction, publish to the queue after commit, execute serialised per process in the command processor, call the signing platform or a consumer, and turn the platform's webhook into the next command; safety nets are the outbox publisher, replay with backoff, the recovery check and the lifecycle timer, with dead-lettering for expired messages](images/multi-party-document-signing-async-command.svg)
 
 **Storage Queues rather than a message broker.** The transport needs no
 ordering — the command processor serialises per process and an early step is detected and

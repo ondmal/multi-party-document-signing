@@ -147,19 +147,19 @@
   <g class="icE" transform="translate(97 824)"><circle cx="5" cy="8" r="3.5"/><path d="M8.5 8 H15 M12 8 V11 M14.5 8 V10.5"/></g>
   <text class="ttl" x="133" y="830">Secrets</text>
   <text class="typE" x="133" y="847">[Infrastructure node]</text>
-  <text class="sub" x="133" y="865">Keys, certificates</text>
+  <text class="sub" x="133" y="865">Service secrets</text>
   <rect class="cardO" x="105" y="525" width="260" height="94" rx="12"/>
   <rect class="tileO" x="119" y="541" width="32" height="32" rx="8"/>
   <g class="icO" transform="translate(127 549)"><path d="M8 1 L14 3.5 V8 C14 11.5 11 14 8 15 C5 14 2 11.5 2 8 V3.5 Z"/></g>
   <text class="ttl" x="163" y="555">Webhook receiver</text>
-  <text class="typO" x="163" y="572">[Container: ASP.NET Core]</text>
+  <text class="typO" x="163" y="572">[Container: .NET web API]</text>
   <text class="subO" x="163" y="590">Only workload reachable</text>
   <text class="subO" x="163" y="605">from the internet</text>
   <rect class="cardO" x="420" y="525" width="260" height="94" rx="12"/>
   <rect class="tileO" x="434" y="541" width="32" height="32" rx="8"/>
   <g class="icO" transform="translate(442 549)"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8 H14.5 M8 1.5 C5.5 4 5.5 12 8 14.5 C10.5 12 10.5 4 8 1.5"/></g>
   <text class="ttl" x="478" y="555">WebApi host</text>
-  <text class="typO" x="478" y="572">[Container: ASP.NET Core]</text>
+  <text class="typO" x="478" y="572">[Container: .NET web API]</text>
   <text class="subO" x="478" y="590">Consumer API, internal</text>
   <text class="subO" x="478" y="605">webhook endpoint</text>
   <rect class="cardO" x="735" y="525" width="260" height="94" rx="12"/>
@@ -195,22 +195,22 @@
   <rect class="pillBg" x="480" y="221" width="141" height="38" rx="9"/>
   <text class="pill" x="550" y="238" text-anchor="middle">Call the signing API</text>
   <text class="tech" x="550" y="252" text-anchor="middle">[HTTPS/JSON · OAuth]</text>
-  <rect class="pillBg" x="238" y="386" width="165" height="38" rx="9"/>
-  <text class="pill" x="320" y="403" text-anchor="middle">Admits platform IPs only</text>
-  <text class="tech" x="320" y="417" text-anchor="middle">[HTTPS]</text>
+  <rect class="pillBg" x="238" y="381" width="165" height="38" rx="9"/>
+  <text class="pill" x="320" y="398" text-anchor="middle">Admits platform IPs only</text>
+  <text class="tech" x="320" y="412" text-anchor="middle">[HTTPS]</text>
   <rect class="pillBg" x="534" y="386" width="212" height="38" rx="9"/>
   <text class="pill" x="640" y="403" text-anchor="middle">Checks OAuth and roles, forwards</text>
   <text class="tech" x="640" y="417" text-anchor="middle">[HTTPS]</text>
-  <rect class="pillBg" x="320" y="429" width="147" height="38" rx="9"/>
-  <text class="pill" x="393" y="446" text-anchor="middle">Forwards webhooks</text>
-  <text class="tech" x="393" y="460" text-anchor="middle">[HTTPS · own identity]</text>
+  <rect class="pillBg" x="320" y="431" width="147" height="38" rx="9"/>
+  <text class="pill" x="393" y="448" text-anchor="middle">Forwards webhooks</text>
+  <text class="tech" x="393" y="462" text-anchor="middle">[HTTPS · own identity]</text>
   <rect class="pillBg" x="165" y="706" width="130" height="38" rx="9"/>
-  <text class="pill" x="230" y="723" text-anchor="middle">Reads secrets</text>
+  <text class="pill" x="230" y="723" text-anchor="middle">Pods read secrets</text>
   <text class="tech" x="230" y="737" text-anchor="middle">[workload identity]</text>
-  <rect class="pillBg" x="438" y="706" width="164" height="38" rx="9"/>
-  <text class="pill" x="520" y="723" text-anchor="middle">WebApi and processor</text>
+  <rect class="pillBg" x="435" y="706" width="170" height="38" rx="9"/>
+  <text class="pill" x="520" y="723" text-anchor="middle">Pods read and write state</text>
   <text class="tech" x="520" y="737" text-anchor="middle">[SQL · workload identity]</text>
   <rect class="pillBg" x="725" y="706" width="209" height="38" rx="9"/>
-  <text class="pill" x="830" y="723" text-anchor="middle">Queue, blobs, Functions leases</text>
+  <text class="pill" x="830" y="723" text-anchor="middle">Pods use queue, blobs, leases</text>
   <text class="tech" x="830" y="737" text-anchor="middle">[Storage SDK · workload identity]</text>
 </svg>

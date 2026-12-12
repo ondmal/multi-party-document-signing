@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 690" width="1100" height="690" role="img" aria-labelledby="title desc">
   <title id="title">System context (C4 level 1)</title>
-  <desc id="desc">The Multi-Party Document Signing Service and everything around it. Consuming services create, follow and collect signing processes over HTTPS/JSON with OAuth; the service asks them to confirm identities, requests documents and reports status by callback. The service drives sessions on the external signing platform over HTTPS/REST, and the platform reports progress by webhook. Signatories verify their identity and sign on the platform in a web browser. The service validates tokens with the identity provider, sends invitation e-mails through the notification service and exports telemetry to Honeycomb over OTLP.</desc>
+  <desc id="desc">The Multi-Party Document Signing Service and everything around it. Consuming services create, follow and collect signing processes over HTTPS/JSON with OAuth; the service asks them to confirm identities, requests documents and reports status by callback. The service drives sessions on the external signing platform over HTTPS/REST, and the platform reports progress by webhook. Signatories verify their identity and sign on the platform in a web browser. The service gets its tokens from the identity provider, sends invitation e-mails through the notification service and exports telemetry to Honeycomb over OTLP.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f2f4f8"/>
@@ -147,18 +147,18 @@
   <text class="pill" x="628" y="253" text-anchor="middle">Asks to confirm identity,</text>
   <text class="pill" x="628" y="267" text-anchor="middle">requests documents, reports status</text>
   <text class="tech" x="628" y="281" text-anchor="middle">[HTTPS/JSON callbacks]</text>
-  <rect class="pillBg" x="651" y="331" width="159" height="38" rx="9"/>
-  <text class="pill" x="730" y="348" text-anchor="middle">Drives signing sessions</text>
-  <text class="tech" x="730" y="362" text-anchor="middle">[HTTPS/REST]</text>
-  <rect class="pillBg" x="648" y="379" width="165" height="38" rx="9"/>
-  <text class="pill" x="730" y="396" text-anchor="middle">Reports session progress</text>
-  <text class="tech" x="730" y="410" text-anchor="middle">[HTTPS webhooks]</text>
+  <rect class="pillBg" x="651" y="303" width="159" height="38" rx="9"/>
+  <text class="pill" x="730" y="320" text-anchor="middle">Drives signing sessions</text>
+  <text class="tech" x="730" y="334" text-anchor="middle">[HTTPS/REST]</text>
+  <rect class="pillBg" x="648" y="407" width="165" height="38" rx="9"/>
+  <text class="pill" x="730" y="424" text-anchor="middle">Reports session progress</text>
+  <text class="tech" x="730" y="438" text-anchor="middle">[HTTPS webhooks]</text>
   <rect class="pillBg" x="849" y="236" width="182" height="38" rx="9"/>
   <text class="pill" x="940" y="253" text-anchor="middle">Verifies identity and signs</text>
   <text class="tech" x="940" y="267" text-anchor="middle">[web browser]</text>
-  <rect class="pillBg" x="222" y="351" width="117" height="38" rx="9"/>
-  <text class="pill" x="281" y="368" text-anchor="middle">Validates tokens</text>
-  <text class="tech" x="281" y="382" text-anchor="middle">[OAuth 2 / OIDC]</text>
+  <rect class="pillBg" x="225" y="323" width="113" height="38" rx="9"/>
+  <text class="pill" x="281" y="340" text-anchor="middle">Gets tokens</text>
+  <text class="tech" x="281" y="354" text-anchor="middle">[OAuth 2 / OIDC]</text>
   <rect class="pillBg" x="339" y="489" width="123" height="38" rx="9"/>
   <text class="pill" x="400" y="506" text-anchor="middle">Exports telemetry</text>
   <text class="tech" x="400" y="520" text-anchor="middle">[OTLP]</text>
